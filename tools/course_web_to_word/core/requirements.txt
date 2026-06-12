@@ -1,0 +1,6 @@
+requests
+beautifulsoup4
+python-docx
+openpyxl
+openai>=0.27.0
+pyinstaller>=5.0  # 用于打包为EXE

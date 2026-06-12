@@ -1,0 +1,936 @@
+<html lang="zh_CN" class=""><!--<![endif]--><head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,Chrome=1">
+  <meta name="renderer" content="webkit">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+  <title> 课时管理 -  -   教学计划管理 - 博雅云课堂 - 专注为中小学生提供通识课程
+</title>
+      <meta name="keywords" content="给孩子,儿童,K12教育,家庭教育,中小学教育,通识教育,博雅教育,在线学习,科学课,日课,诗歌课">
+    <meta name="description" content="博雅云课堂是国内领先的儿童博雅课程的设计者和服务者，专注给孩子提供诗歌、艺术、故事、电影、科学等丰富多彩的通识教育学习内容。同时，致力于传播家庭教育的最新理念和科学知识。">
+    <meta name="format-detection" content="">
+    <meta content="5B_CdMMd0sYrZJJzNoCfQB0-g0u_6XofuSdTLL_KTJM" name="csrf-token">
+    <meta content="1" name="is-login">
+    <meta content="0" name="wechat_login_bind">
+  
+  
+      <link rel="icon" href="/files/system/2020/04-05/090743f03061749210.png?version=8.6.18.012" type="image/x-icon">
+    <link rel="shortcut icon" href="/files/system/2020/04-05/090743f03061749210.png?version=8.6.18.012" type="image/x-icon" media="screen">
+  
+  <!--[if lt IE 9]>
+  <script src="/static-dist/libs/html5shiv.js?version=8.6.18.012"></script>
+  <script src="/static-dist/es5-shim/es5-shim.js?version=8.6.18.012"></script>
+  <script src="/static-dist/es5-shim/es5-sham.js?version=8.6.18.012"></script>
+  <![endif]-->
+
+          <link href="/static-dist/app/css/bootstrap.css?version=8.6.18.012" rel="stylesheet">
+<link href="/static-dist/app/css/main.css?version=8.6.18.012" rel="stylesheet">
+<link href="/static-dist/app/css/main-v2.css?version=8.6.18.012" rel="stylesheet">
+
+
+
+<link href="/static-dist/app/css/main-red.css?version=8.6.18.012" rel="stylesheet">
+<link href="/static-dist/zerotheme/css/main-red.css?v=3.1.13?version=8.6.18.012" rel="stylesheet">  
+  
+
+    <!--2022.11.30 TimChen 网站变灰色 pathUrlTimChen=course_set_manage_course_tasks-->
+                    <script src="https://hm.baidu.com/hm.js?a85de3ee15fb8a9b3a7b4e783b14c715"></script><script src="/static-dist/libs/ue/jsToUe.js?version=8.6.18.012"></script>
+</head>
+<body id="globalBody" class="es-main-red es-nav-white cd-design">
+<!--[if lt IE 9]>
+<script src="/static-dist/libs/fix-ie.js?version=8.6.18.012"></script>
+
+<script type="text/javascript">
+  // 2023.6.8 TimChen add 跟UE虚幻引擎的通信
+  var userId = '109881';
+  var isUE = isUEEnvironment();
+  console.log('JS调用UE，isUE=' + isUE);
+  if (isUE != false) {
+    try {
+      ue.interface.jsFunc = function (jsonObject) {
+        console.log("UE调WebUI。");
+        console.log(jsonObject);
+        if (jsonObject.url) {
+          window.location = jsonObject.url;
+        } else {
+          alert("网址不存在");
+        }
+      };
+      ue.interface.multiparams = function (paramStr1, paramStr2, paramStr3, paramStr4, paramStr5) {
+        console.log(paramStr1 + '====' + paramStr2
+          + '====' + paramStr3
+          + '====' + paramStr4
+          + '====' + paramStr5);
+        debugger;
+        var ueIframe = document.getElementById("ueIframe");
+        switch (paramStr1) {
+          case "Go2Url": //2023.8.28 TimChen 每次跳转都把用户id、用户名、密码同时传过来，如果未登录，则先自动登录在调整到对应的网址
+            if (userId > 0 && userId == paramStr3) {
+              if (ueIframe == null) {
+                window.location = "/blank_page?url=" + encodeURIComponent(paramStr2);
+              } else if (paramStr2 != "None") {
+                // 2023.12.1 TimChen 发现 paramStr2 = None
+                ueIframe.src = paramStr2;
+              }
+            } else {
+              var jsonObj = {
+                "url": paramStr2,
+                "id": paramStr3,
+                "username": paramStr4,
+                "password": paramStr5,
+                "_csrf_token": "5B_CdMMd0sYrZJJzNoCfQB0-g0u_6XofuSdTLL_KTJM"//document.querySelector('meta[name="csrf-token"]').content
+              }
+              httpPost("/auto_login", jsonObj);
+            }
+            break;
+          case "CallFunc":
+            eval(paramStr2)
+            break;
+          case "AutoLogin": //2023.8.28 TimChen 自动登录 发送json数据 {"username":"", "password":""}
+            AutoLogin(paramStr2, paramStr3, paramStr4, paramStr5)
+            break;
+        }
+      };
+      //ue.interface.jsFunc('{"b":"kdfjsdifsdofisfsdjflj"}')
+      // 2023.6.29 TimChen JS调用UE 测试成功
+      //ue4("textToWav", "JS调用UE", function (rv) {
+      //  alert(rv);
+      //});
+    } catch (e) {
+      console.log(e)
+    }
+  } else {
+    console.log("0-不是在UE的WebView插件里运行")
+  }
+
+  function uc_callback_function() {
+    console.log('parent ai_teachering_end() begin');
+    var task_content_iframe = document.getElementById('task-content-iframe');
+    if (task_content_iframe) {
+      task_content_iframe.contentWindow.ai_teachering_end();
+    } else {
+      try {
+        ai_teachering_end();
+      } catch (e) {
+        console.log(e);
+      }
+    }
+    console.log('parent ai_teachering_end() end');
+  }
+</script>
+<style>
+  .lt-ie9 {
+    overflow: hidden;
+  }
+  .ie-mask {
+    z-index: 999999;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    filter: alpha(opacity=50);
+    opacity: 0.5;
+    background: #000;
+  }
+  .ie-alert-wrap {
+    position: absolute;
+    z-index: 1000000;
+    margin: -200px auto 0;
+    top: 50%;
+    left: 0;
+    right: 0;
+    text-align: center;
+  }
+  .ie-alert {
+    width: 514px;
+    height: 397px;
+    margin: 0 auto;
+  }
+  .ie-alert__chrome,
+  .ie-alert__firefox {
+    position: absolute;
+    z-index: 1000001;
+    display: block;
+    bottom: 48px;
+    width: 60px;
+    height: 80px;
+  }
+  .ie-alert__chrome {
+    left: 50%;
+    margin-left: -80px;
+  }
+  .ie-alert__firefox {
+    right: 50%;
+    margin-right: -80px;
+  }
+</style>
+<div class="ie-mask"></div>
+<div class="ie-alert-wrap">
+  <div class="ie-alert" style="background:url('/static-dist/app/img/browser/browser_update.png?version=8.6.18.012')">
+    <a href="http://www.baidu.com/s?wd=%E8%B0%B7%E6%AD%8C%E6%B5%8F%E8%A7%88%E5%99%A8" target="_blank" class="ie-alert__chrome"></a>
+    <a href="http://firefox.com.cn/download/" target="_blank" class="ie-alert__firefox"></a>
+  </div>
+</div>
+
+<![endif]-->
+
+  <div class="es-wrap">
+              
+            <!--session.showHeader= -->
+      <!--showHeader000= -->
+              <!--showHeader-1= -->
+                          <!--default/header.html.twig course_set_manage_course_tasks-->
+            <header class="es-header navbar zero-inside-header">
+    <div class="navbar-header">
+  <div class="visible-xs  navbar-mobile">
+    <a href="javascript:;" class="navbar-more js-navbar-more">
+      <i class="es-icon es-icon-menu"></i>
+    </a>
+    <div class="html-mask"></div>
+    <div class="nav-mobile">
+      <form class="navbar-form" action="/search" method="get">
+        <div class="form-group">
+          <input class="form-control" placeholder="搜索" name="q">
+          <button class="button es-icon es-icon-search"></button>
+                    <input type="hidden" name="_csrf_token" value="5B_CdMMd0sYrZJJzNoCfQB0-g0u_6XofuSdTLL_KTJM">
+        </div>
+      </form>
+
+      <ul class="nav navbar-nav">
+        
+    
+      <li data-id="4" data-orgid="1" class="">
+  <a class="" href="/course/explore?orderBy=recommendedSeq">博雅课程</a>
+  </li>      
+      <li data-id="248" data-orgid="1" class="">
+  <a class="" href="/open/course/explore">公开课</a>
+  </li>      
+      <li data-id="27235" data-orgid="1" class="">
+  <a class="" href="https://bynet133.edu-by.com/" target="_blank">演示平台</a>
+  </li>      
+      <li data-id="233" data-orgid="1" class="nav-hover">
+  <a class="" href="/vip">VIP<b class="caret"></b></a>
+      <ul class="dropdown-menu" role="menu">
+              <li><a href="/vip/buy" target="_blank">VIP充值</a></li>
+          </ul>
+  </li>      
+      <li data-id="9" data-orgid="1" class="nav-hover">
+  <a class="" href="javascript:;">关于我们<b class="caret"></b></a>
+      <ul class="dropdown-menu" role="menu">
+              <li><a href="http://mp.weixin.qq.com/s/dWjXX_3VlYrM996_M7RlVQ" target="_blank">博雅教育</a></li>
+              <li><a href="https://mp.weixin.qq.com/s/wn83Us5-zZ7Ij87OfX1UHA" target="_blank">博雅理念</a></li>
+              <li><a href="http://mp.weixin.qq.com/s/DqNv4DHhg_fa71hfkGCoVg" target="_blank">博雅起航</a></li>
+              <li><a href="/page/aboutus">关于我们</a></li>
+          </ul>
+  </li>      
+      <li data-id="32261" data-orgid="1" class="">
+  <a class="" href="https://by396.edu-by.com/">帮助中心</a>
+  </li>        </ul>
+    </div>
+  </div>
+  
+    <a href="/" data-type="zero" class="navbar-brand">
+          <img src="/files/../files/system/2021/07-13/162843bf206f328467.png">
+      </a>
+</div>  <nav class="collapse navbar-collapse">
+    <ul class="nav navbar-nav clearfix hidden-xs " id="nav">
+      
+    
+      <li data-id="4" data-orgid="1" class="">
+  <a class="" href="/course/explore?orderBy=recommendedSeq">博雅课程</a>
+  </li>      
+      <li data-id="248" data-orgid="1" class="">
+  <a class="" href="/open/course/explore">公开课</a>
+  </li>      
+      <li data-id="27235" data-orgid="1" class="">
+  <a class="" href="https://bynet133.edu-by.com/" target="_blank">演示平台</a>
+  </li>      
+      <li data-id="233" data-orgid="1" class="nav-hover">
+  <a class="" href="/vip">VIP<b class="caret"></b></a>
+      <ul class="dropdown-menu" role="menu">
+              <li><a href="/vip/buy" target="_blank">VIP充值</a></li>
+          </ul>
+  </li>      
+      <li data-id="9" data-orgid="1" class="nav-hover">
+  <a class="" href="javascript:;">关于我们<b class="caret"></b></a>
+      <ul class="dropdown-menu" role="menu">
+              <li><a href="http://mp.weixin.qq.com/s/dWjXX_3VlYrM996_M7RlVQ" target="_blank">博雅教育</a></li>
+              <li><a href="https://mp.weixin.qq.com/s/wn83Us5-zZ7Ij87OfX1UHA" target="_blank">博雅理念</a></li>
+              <li><a href="http://mp.weixin.qq.com/s/DqNv4DHhg_fa71hfkGCoVg" target="_blank">博雅起航</a></li>
+              <li><a href="/page/aboutus">关于我们</a></li>
+          </ul>
+  </li>      
+      <li data-id="32261" data-orgid="1" class="">
+  <a class="" href="https://by396.edu-by.com/">帮助中心</a>
+  </li>      </ul>
+    <div class="navbar-user  left ">
+  <ul class="nav user-nav">
+                <li class="user-manage-li cd-dropdown cd-dropdown-right visible-lg cd-ml24" data-toggle="cd-dropdown">
+    <a class="btn cd-btn user-manage-toggle" href="javascript:;">
+                                   管理后台
+                            <i class="cd-icon cd-icon-arrow-down cd-text-sm"></i></a>
+    <ul class="dropdown-menu user-manage-dropdown" role="menu">
+                          <li><a href="/admin/">管理后台</a></li>
+                      <li><a href="/my">我的教学</a></li>
+            <li><a href="/my/courses/default">我的学习</a></li>
+    </ul>
+  </li>
+
+
+        <li class="user-inform-li js-user-inform hidden-xs hidden-sm cd-ml24 cd-dropdown" data-toggle="cd-dropdown">
+  <a class="inform-dropdown-toggle"><i class="cd-icon cd-icon-bell"></i><span class="inform-dropdown-toggle__num cd-badge cd-badge-danger  inform-dropdown-toggle__num--big ">106</span></a>
+  <div class="dropdown-menu inform-dropdown js-user-nav-dropdown" role="menu">
+    <div class="clearfix inform-dropdown-head" role="tablist">
+      <a class="inform-dropdown-head__one_tab js-inform-tab" href="#notification" role="tab" data-toggle="tab" data-type="newNotification">通知<span class="inform-dropdown-dot"></span></a>
+          </div>
+    <div class="tab-content">
+      <div class="notification-content tab-pane active" role="tabpanel" id="notification">
+        <div class="inform-dropdown-body js-inform-dropdown-body" style="overflow-y: auto;">
+                      <div class="inform-loading js-inform-loading hidden"><div class="cd-loading ">
+            <div class="loading-content">
+              <div></div>
+              <div></div>
+              <div></div>
+            </div>
+          </div></div>
+            <div class="js-inform-newNotification">    <div class="inform-dropdown-body__item inform-notification-item js-inform-notification" data-url="/notification?id=1121668">
+  <li class="media">
+  <div class="pull-left hidden">
+    <span class="glyphicon glyphicon-volume-down media-object"></span>
+  </div>
+  <div class="media-body">
+    <div class="notification-body">
+                  您被   <a href="/user/2" title="" target="_blnak"><strong>梅也</strong></a>
+ 设置为“社群用户,平台管理员,教师,学员”身份。
+    </div>
+    <div class="notification-footer hidden">
+      2025-11-03 15:22
+    </div>
+  </div>
+</li>
+
+  </div>
+    <div class="inform-dropdown-body__item inform-notification-item js-inform-notification" data-url="/notification?id=1056267">
+  <li class="media">
+  <div class="pull-left hidden">
+    <span class="glyphicon glyphicon-volume-down media-object"></span>
+  </div>
+  <div class="media-body">
+    <div class="notification-body">
+      
+                    
+              用户kczx111申请退款 <a href="/course/15619">博雅名著通识课（第一季）</a>，请审核
+
+          </div>
+    <div class="notification-footer hidden">
+      2022-12-02 21:39
+    </div>
+  </div>
+</li>
+  </div>
+    <div class="inform-dropdown-body__item inform-notification-item js-inform-notification" data-url="/notification?id=1036751">
+  <li class="media">
+  <div class="pull-left hidden">
+    <span class="glyphicon glyphicon-volume-down media-object"></span>
+  </div>
+  <div class="media-body">
+    <div class="notification-body">
+      
+                    
+              用户fhsxx113申请退款 <a href="/course/40649">玩出来，科学家！-实验班</a>，请审核
+
+          </div>
+    <div class="notification-footer hidden">
+      2022-09-06 11:41
+    </div>
+  </div>
+</li>
+  </div>
+    <div class="inform-dropdown-body__item inform-notification-item js-inform-notification" data-url="/notification?id=1035789">
+  <li class="media">
+  <div class="pull-left hidden">
+    <span class="glyphicon glyphicon-volume-down media-object"></span>
+  </div>
+  <div class="media-body">
+    <div class="notification-body">
+      
+                    
+              用户fhsxx112申请退款 <a href="/course/41745">玩出来，科学家！-精英班</a>，请审核
+
+          </div>
+    <div class="notification-footer hidden">
+      2022-09-05 13:37
+    </div>
+  </div>
+</li>
+  </div>
+    <div class="inform-dropdown-body__item inform-notification-item js-inform-notification" data-url="/notification?id=1030171">
+  <li class="media">
+  <div class="pull-left hidden">
+    <span class="glyphicon glyphicon-volume-down media-object"></span>
+  </div>
+  <div class="media-body">
+    <div class="notification-body">
+      
+                    
+              用户bysyyx721申请退款 <a href="/course/41416">给孩子的电影大师课（第一季）-01班</a>，请审核
+
+          </div>
+    <div class="notification-footer hidden">
+      2022-08-27 20:13
+    </div>
+  </div>
+</li>
+  </div>
+</div>
+                  </div>
+        <div class="inform-dropdown-foot">
+          <a class="cd-link-minor" href="/notification">查看全部通知</a>
+        </div>
+      </div>
+      <div class="message-content tab-pane" role="tabpanel" id="message">
+        <div class="inform-dropdown-body js-inform-dropdown-body" style="overflow-y: auto;">
+                      <div class="inform-empty-status js-inform-empty">
+              <img class="cd-mb24" src="/static-dist/app/img/notice/null-message.png?version=8.6.18.012" srcset="/static-dist/app/img/notice/null-message.png?version=8.6.18.012 1x, /static-dist/app/img/notice/null-message@2x.png?version=8.6.18.012 2x">
+              <div class="inform-empty-status__tip">暂无新的私信～</div>
+            </div>
+                  </div>
+        <div class="inform-dropdown-foot">
+          <a class="cd-link-minor" href="/message/">查看全部私信</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</li>      <li class="user-avatar-li cd-dropdown cd-ml24" data-toggle="cd-dropdown">
+  <a class="user-avatar-toggle" href="javascript:;">
+    <img class="cd-avatar cd-avatar-xs" src="/files/user/2021/06-05/11132330c491278563.png">
+  </a>
+  <div class="dropdown-menu user-dropdown hidden-sm hidden-xs hidden-md js-user-nav-dropdown">
+    <div class="user-dropdown-info cd-mb24">
+      <a class="user-dropdown-info__avatar cd-mr24" href="/user/109881">
+        <img class="cd-avatar" src="/files/user/2021/06-05/1113233078cd522463.png">
+        
+      </a>
+      <div class="user-dropdown-profile">
+        <div class="user-dropdown-profile__nickname">
+          <span>                           博雅梅老师
+                      </span>
+        </div>
+          <div class="user-dropdown-profile__rank cd-mv8">VIP会员</div>
+
+  <div class="user-dropdown-profile__rank" style="margin-top: 8px;">
+  积分
+    <a class="cd-link-primary mls" href="/my/reward_point">
+      2980
+    </a>
+  </div>
+
+      </div>
+    </div>
+    <div class="user-dropdown__link cd-mb24">
+      <!--2019-3-26 Added by Tim-->
+            <a class="cd-link-minor" href="/my/courses/default"><i class="es-icon es-icon-study"></i>学习中心</a>
+      <a class="cd-link-minor" href="/my/orders"><i class="cd-icon cd-icon-payment"></i>账户中心</a>
+      <a class="cd-link-minor" href="/settings"><i class="es-icon es-icon-setting"></i>个人设置</a>
+    </div>
+    <div class="user-dropdown__logout">
+      <a class="cd-link-minor" href="/my_logout">退出登录</a>
+    </div>
+  </div>
+  <ul class="dropdown-menu hidden-lg" role="menu">
+    <div class="dropdown-header"><a class="cd-link-minor" href="/user/109881">博雅梅老师</a></div>
+    <li><a href="/my/orders"><i class="es-icon es-icon-accountwallet"></i>账户中心</a></li>
+    <li><a href="/settings"><i class="es-icon es-icon-setting"></i>个人设置</a></li>
+                      <li><a href="/admin/"><i class="es-icon es-icon-dashboard"></i>管理后台</a></li>
+                    <li class="user-nav-li-my"><a href="/my"><i class="es-icon es-icon-event"></i>我的教学</a></li>
+        <li class="user-nav-li-my">
+            <a href="/my/courses/default">
+        <i class="es-icon es-icon-book"></i>我的学习
+      </a>
+    </li>
+    
+
+    <li class="hidden-md"><a href="/notification"><span class="pull-right num">106</span><i class="es-icon es-icon-notificationson"></i>通知</a></li>
+    <li class="hidden-md"><a href="/message/"><span class="pull-right num">3</span><i class="es-icon es-icon-mail"></i>私信</a></li>
+            
+        <li class="user-nav-li-logout"><a href="/my_logout"><i class="es-icon es-icon-power"></i>退出登录</a></li>
+  </ul>
+</li>    
+      </ul>
+  <form class="navbar-form navbar-right hidden-xs" action="/search" method="get">
+    <div class="form-group">
+      <input class="form-control js-search" value="" name="q" placeholder="搜索">
+      <button class="button es-icon es-icon-search"></button>
+            <input type="hidden" name="_csrf_token" value="5B_CdMMd0sYrZJJzNoCfQB0-g0u_6XofuSdTLL_KTJM">
+    </div>
+  </form>
+</div>  </nav>
+</header>                <!--default/exception.html.twig-->
+                  
+          <div class=" courseset-header-section ">
+      <div class="container cd-container">
+          <ol class="breadcrumb breadcrumb-o">
+    <li class="text-overflow"><a href="/my/teaching/course_sets">在教课程</a></li>
+    <li class="text-overflow courseset-header-section__breadcrumb">
+      <a class="active" title="AI的小伙伴们——人工智能通识课">AI的小伙伴们——人工智能通识课</a>
+    </li>
+  </ol>
+            
+<div class="courseset-manage-header cd-pr16 js-origin-header clearfix">
+          <div class="clearfix js-origin-header-content ">
+              <img class="courseset-manage-header__img" src="/files/course/2026/02-10/222535f19aff742162.png"> <!-- courseSet.largePicture 3-->
+    
+    
+              <span class="course-publish-status course-publish-status--unpublished">未发布</span>
+    
+    <div class="courseset-manage-header-info" style="min-width: 35%">
+      <div class="courseset-manage-header-info__title text-overflow">
+                  <span class="cd-dark-major">
+            AI的小伙伴们——人工智能通识课
+                      </span>
+              </div>
+              <!-- app\Resources\views\courseset-manage\header.html.twig -->
+                        </div>
+
+    <div class="courseset-manage-header-btn mt-10" data-type="tim">
+                                        <a class="cd-btn cd-btn-default" target="_blank" href="/course/51487?previewAs=guest">预览课程</a>
+          <button class="cd-btn cd-btn-primary cd-ml16 js-courseset-publish-btn" id="step-4" data-url="/course_set/44215/manage/publish">发布课程</button>
+              
+    </div>
+
+    <div class="courseset-manage-header-data hidden-xs">
+      <span class="cd-text-medium">课程学员</span>
+      <div class="cd-mt16 cd-dark-major">
+                <span class="courseset-manage-header-data__num">0 </span>
+      </div>
+    </div>
+
+    <!-- 1 -->
+          <div class="courseset-manage-header-data hidden-xs">
+        <span class="cd-text-medium">课程计划</span>
+        <div class="cd-mt16 cd-dark-major"><span class="courseset-manage-header-data__num">1</span>
+        </div>
+      </div>
+      </div>
+</div>
+
+
+  
+  
+                  <ul class="nav nav-tabs nav-header-section cd-mt24 clearfix">
+      <li class="nav-header-section__item cd-ml32 " data-type="app\Resources\views\courseset-manage\navbar.html.twig">
+              <a href="/course_set/44215/manage/base">课程信息</a>
+          </li>
+    <div class="pull-left nav-header-section-step" id="step-2" data-id="51487">
+            <li class="nav-header-section__item active">
+                                      <a class="nav-header-section__link" href="/course_set/44215/manage/course/51487/tasks">默认计划设置</a>
+              </li>
+    </div>
+    <div class="pull-left nav-header-section-step" id="step-3">
+            <li class="nav-header-section__item ">
+                                  <a class="nav-header-section__link" href="/course_set/44215/manage/courses">全部计划</a>
+              </li>
+    </div>
+  
+  <div class="clearfix nav-header-section-step">
+    <li class="nav-header-section__item pull-right cd-mr32 ">
+              <a href="/course_set/44215/manage/question">
+          课程题库
+        </a>
+          </li>
+
+    <li class="nav-header-section__item pull-right " data-intro-group="odd">
+              <a href="/course_set/44215/manage/testpaper">
+          课程试卷
+        </a>
+          </li>
+
+    <li id="step-1" class="nav-header-section__item pull-right cd-ml24 " data-intro-group="odd">
+              <a href="/course_set/44215/manage/files">文件管理</a>
+          </li>
+  </div>
+
+  
+<li class="highlight" style="left: 160px; width: 96px;"></li></ul>                        </div>
+    </div>
+    <div class="container cd-container">
+    <div class="cd-content courseset-manage-body ">
+          <div class="cd-sidebar locked js-sidenav" data-course-length="1">
+    <ul class="cd-sidebar__list">
+      <div class="js-sidenav-course-menu">
+        <li class="cd-sidebar__item ">
+                                          <a href="/course_set/44215/manage/course/51487/info">
+              基础设置
+            </a>
+                  </li>
+        <li class="cd-sidebar__item active">
+                    <!--curCourse.id=51487-->
+          <!--curCourse.locked=0-->
+                      <a href="/course_set/44215/manage/course/51487/tasks">
+              课时管理
+            </a>
+                  </li>
+                        <li class="cd-sidebar__heading">
+          <hr class="mt0 mb0 mh10 bg-border-color">
+        </li>
+
+        <li class="cd-sidebar__item ">
+                                <a href="/course_set/44215/manage/course/51487/teachers">
+              教师管理
+            </a>
+                  </li>
+
+        <li class="cd-sidebar__item ">
+          <a href="/course_set/44215/manage/course/51487/students">
+            学员管理
+          </a>
+        </li>
+                <li class="cd-sidebar__heading">
+          <hr class="mt0 mb0 mh10 bg-border-color">
+        </li>
+        <li class="cd-sidebar__item ">
+          <a target="_blank" href="/course/51487/manage/eval/tasksPoint">
+            任务得分</a>
+        </li>
+                          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/eval/tasksCategory/core/select">核心素养</a>
+          </li>
+          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/eval/tasksCategory/subject/select">学科素养</a>
+          </li>
+          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/eval/tasksCategory/evaluation/select">
+              通识能力</a>
+          </li>
+        
+                          <li class="cd-sidebar__heading">
+            <hr class="mt0 mb0 mh10 bg-border-color">
+          </li>
+
+          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/testpaper/check">试卷批阅</a>
+          </li>
+          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/testpaper/analysis">试卷分析</a>
+          </li>
+          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/homework/check">作业批阅</a>
+          </li>
+          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/homework/check_group">作业分组批阅</a>
+          </li>
+          <li class="cd-sidebar__item ">
+            <a href="/course/51487/manage/homework/analysis">作业分析</a>
+          </li>
+
+          <li class="cd-sidebar__heading">
+            <hr class="mt0 mb0 mh10 bg-border-color">
+          </li>
+          <li class="cd-sidebar__item " id="step-0">
+            <a href="/course_set/44215/manage/course/51487/overview">
+              数据概览
+            </a>
+          </li>
+          <li class="cd-sidebar__item ">
+                                      <a href="/course_set/44215/manage/course/51487/live_statistics">直播统计</a>
+                      </li>
+                                                          <li class="cd-sidebar__item ">
+                <a href="/course_set/44215/manage/course/51487/orders">订单统计
+                </a>
+              </li>
+                                    </div>
+    </ul>
+    <div class="clear"></div>
+  </div>
+
+
+        <div class="cd-main">
+        <div class="cd-main__heading pb-15 clearfix ">
+              <div class="cd-main__title">
+          课时管理          <div class="pull-right">
+                                  </div>
+        </div>
+          </div>
+    <div class="cd-main__body" data-type="course-manage/layout.html.twig">
+        <div class="task-list-header clearfix js-task-list-header">
+  <span class="js-lessons-publish-status cd-main__title mr-20" style="color: rgba(0, 0, 0, .88);">
+    <input type="checkbox" data-role="batch-select" value="" style="vertical-align: text-bottom;margin-bottom: 0px;">
+  全部
+    </span>
+
+  <span data-toggle="popover" data-trigger="hover" data-placement="top" title="" data-html="true" data-content="已发布课时数：0&lt;br/&gt;未发布课时数：0" class="js-lessons-publish-status" data-original-title="">
+    任务总数
+    <span class="cd-mr16 cd-ml8" id="task-num">0</span>
+  </span>
+            <label id="isHideUnPublish" class="cd-switch task-list-header__switch  hidden">
+    <input type="checkbox" class="js-switch" name="isHideUnpublish" id="isHideUnpublish" data-url="/course/51487/manage/change/lesson/show/status">
+  </label>
+
+  <div class="pull-right">
+    <!--20220831 批量添加讲/课-->
+    <button class="cd-btn cd-btn-primary cd-btn-sm mr-5" data-url="/course/51487/manage/chapter/batchCreate" data-toggle="modal" data-target="#modal" data-backdrop="static" data-keyboard="false">
+      批量添加讲/课
+    </button>
+
+    <!--20220831 添加讲/课-->
+    <div class="cd-dropdown mr-5" data-toggle="cd-dropdown">
+      <button class="cd-btn cd-btn-default cd-btn-sm">
+        添加讲
+        / 课<span class="caret"></span>
+      </button>
+
+      <ul class="dropdown-menu task-list-header__dropdown" role="menu">
+        <li>
+          <a href="javascript:;" id="chapter-create-btn" data-position="" data-toggle="modal" data-target="#modal" data-backdrop="static" data-keyboard="false" data-url="/course/51487/manage/chapter/manage">
+            添加讲
+          </a>
+        </li>
+        <li>
+          <a href="javascript:;" id="chapter-create-btn" data-position="" data-toggle="modal" data-target="#modal" data-backdrop="static" data-keyboard="false" data-url="/course/51487/manage/chapter/manage?type=unit">
+            添加课
+          </a>
+        </li>
+      </ul>
+    </div>
+    <button class="cd-btn cd-btn-primary cd-btn-sm mr-5 js-lesson-create-btn" id="step-3" data-url="/course/51487/lesson/create">
+      添加课时
+    </button>
+
+
+          <button class="cd-btn cd-btn-default cd-btn-sm mr-5 js-batch-add " data-toggle="modal" data-target="#modal" data-backdrop="static" data-keyboard="false" data-url="/course/51487/lesson/batch_create?mode=lesson&amp;token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJFZHVTb2hvIiwiYXVkIjoiRWR1U29obyIsImV4cCI6MTc3MDgyMjU0MiwibWV0YXMiOiJmODVhZWUxNzdlZTY4YTcwYTgwOGU5ZTg0Y2ZjY2RjNjFhYTRhMDk3fGNvdXJzZS10YXNrfDEwOTg4MXxwcml2YXRlIn0.l0FfBKgd2wNfZTEeKBMRz7voVtgVmemy4RBqVC4zAuk">
+        批量上传课件
+      </button>
+    
+    <div class="cd-dropdown mr-5" data-toggle="cd-dropdown">
+      <button class="cd-btn cd-btn-primary cd-btn-sm">
+        批量发布<span class="caret"></span>
+      </button>
+
+      <ul class="dropdown-menu task-list-header__dropdown" role="menu">
+                        <li>
+          <a href="javascript:;" id="tasks-bpublished-btn">
+            批量发布
+          </a>
+        </li>
+        <li>
+          <a href="javascript:;" id="tasks-bdraft-btn">
+            批量关闭
+          </a>
+        </li>
+                      </ul>
+    </div>
+
+    <button class="mr-15 cd-btn cd-btn-primary cd-btn-sm js-lesson-create-btn" id="tasks-bcopy-btn" name="tasks-bcopy-btn" data-position="" data-toggle="modal" data-target="#modal" data-backdrop="static" data-keyboard="false" data-url="/course_set/44215/manage/course/51487/batchcopy">
+      批量复制
+    </button>
+
+  </div>
+</div>
+<div id="js-intro" class="modal fade text-center" aria-hidden="true" data-backdrop="static" tabindex="-1" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+          <i class="cd-icon cd-icon-close"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+  <div class="clear"></div>  <ul id="sortable-list" class="task-manage-list sortable-list" data-sort-url="/course/51487/manage/items/sort">
+            <input type="hidden" id="h_action" value="create">
+  </ul>
+  <div class="empty task-empty js-task-empty ">
+    <i class="es-icon es-icon-book task-empty-icon"></i>
+    什么都没有，快去添加一个课时
+  </div>
+    </div>
+  </div>
+    </div>
+  </div>
+
+                                      
+<footer class="es-footer">
+  <div class="copyright">
+    <div class="container">
+            <!--copyright.name-->
+    Powered by <a href="/" target="_blank">Boyayun v8.3.49&nbsp;2017-2020</a>
+  
+
+      <script>
+  var _hmt = _hmt || [];
+  (function () {
+    var hm = document.createElement("script");
+    hm.src = "https://hm.baidu.com/hm.js?a85de3ee15fb8a9b3a7b4e783b14c715";
+    var s = document.getElementsByTagName("script")[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+
+      <!-- siteTrace.enabled -->
+                  
+      <a class="mlm" href="/archive/course">课程存档</a>
+      <div class="mts">
+                  课程内容版权均归 <a href="/">
+  北京博雅涵泳教育科技有限公司
+</a> 所有
+
+                          <a class="mlm" href="https://beian.miit.gov.cn/" target="_blank">
+            京ICP备17072269号-1    京公网安备 11010802023231号
+          </a>
+              </div>
+    </div>
+  </div>
+</footer>
+    
+        
+      </div>
+
+  
+        
+  
+  <div id="login-modal" class="modal" data-url="/login/ajax"></div>
+  <div id="modal" class="modal"><script async="" src="/static-dist/libs/jquery-validation.js?version=8.6.18.012"></script><script async="" src="/static-dist/app/js/mobile-bind/index.js?version=8.6.18.012"></script></div>
+  <div id="attachment-modal" class="modal"></div>
+
+    
+
+  
+    <script src="/bundles/invoiceplugin/js/controller/translations/zh_CN.js?version=8.6.18.012" defer="defer"></script>
+
+
+
+  <script>
+  if (typeof app === 'undefined') {
+      var app = {};
+  }
+  app.version = '8.6.18.012';
+  app.httpHost = 'https://study.edu-by.com';
+  app.basePath = 'https://study.edu-by.com';
+  app.theme = 'zero';
+
+    
+  var CLOUD_FILE_SERVER = ""; 
+
+  app.config = {"api":{"weibo":{"key":"1383036429"},"qq":{"key":"101925838"},"douban":{"key":""},"renren":{"key":""}},"loading_img_path":"\/assets\/img\/default\/loading.gif?version=8.6.18.012"};
+
+  app.arguments = {};
+      
+  app.scripts = null;
+
+  app.fileSingleSizeLimit = 10;
+  app.uploadUrl = '/file/upload';
+  app.imgCropUrl = '/file/img/crop';
+  app.lessonCopyEnabled = '1';
+  app.cloudSdkBaseUri = '';
+  app.cloudDisableLogReport = 0;
+  app.cloudPlayerSdkUrl = '//service-cdn.qiqiuyun.net/js-sdk/sdk-v1.js?17707361';
+  // 2021.12.16 TimChen 有的视频在有的安卓手机上播放有问题，查询结果是阔知换播放器了
+  // \app\Resources\views\script_boot.html.twig
+  app.cloudPlayServer = 'play1.qiqiuyun.net';
+  app.cloudVideoPlayerSdkUrl = '//service-cdn.qiqiuyun.net/js-sdk/video-player/sdk-v1.js?17707361';
+  app.cloudOldUploaderSdkUrl = '//service-cdn.qiqiuyun.net/js-sdk/uploader/sdk-v1.js?17707361';
+  app.cloudOldDocumentSdkUrl = '//service-cdn.qiqiuyun.net/js-sdk/document-player/v7/viewer.html?17707361';
+  app.lang = 'zh_CN';
+</script>
+
+<script src="/bundles/translations/translator.min.js?version=8.6.18.012"></script>
+
+  <script src="/bundles/translations/zh_CN.js?version=8.6.18.012"></script>
+<!-- js_loader begin -->
+      <script src="/static-dist/libs/base.js?version=8.6.18.012"></script>
+        <script src="/static-dist/app/js/common.js?version=8.6.18.012"></script>
+        <script src="/static-dist/app/js/main.js?version=8.6.18.012"></script>
+        <script src="/static-dist/jianmotheme/js/main.js?version=8.6.18.012"></script>
+        <script src="/static-dist/libs/jquery-sortable.js?version=8.6.18.012"></script>
+        <script src="/static-dist/app/js/course-manage/lesson-manage/default/index.js?version=8.6.18.012"></script>
+        <script src="/static-dist/app/js/default/header/index.js?version=8.6.18.012"></script>
+        <script src="/static-dist/app/js/courseset-manage/header/index.js?version=8.6.18.012"></script>
+  <!-- js_loader end -->
+<script type="text/javascript">
+  window.seajsBoot && window.seajsBoot();
+</script>
+
+      <div id="mobile-bind-modal" class="modal" data-type="0">
+      
+
+<div class="modal-dialog  mobile-bind-modal" data-clear="0">
+    <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close cd-link-assist" data-dismiss="modal" aria-hidden="true">
+        跳过
+      </button>
+      <h4 class="modal-title mobile-bind__title">手机号绑定</h4>
+    </div>
+
+    <form id="mobile-bind-form" class="mobile-bind-form cd-mt24" method="post" action="/settings/bind_mobile" data-user-id="109881" novalidate="novalidate">
+      <div class="form-group cd-form-group">
+        <label class="control-label" for="password">您的登录密码</label>
+        <div class="controls">
+          <input class="form-control" type="password" id="password" name="password" data-url="/settings/check_login_password">
+        </div>
+      </div>
+
+      <div class="form-group cd-form-group">
+        <label class="control-label" for="mobile">手机号码</label>
+        <div class="controls">
+          <input class="form-control" type="text" id="mobile" name="mobile" data-url="/register/email_or_mobile/check">
+        </div>
+      </div>
+
+              <div class="form-group cd-mb24 js-drag-jigsaw hidden">
+          <label class=" control-label  required " aria-required="true">验证码</label>
+<input type="hidden" name="dragCaptchaToken" value="">
+<div class="drag-section-wrap">
+  <div class="drag-section">
+    <div class="drag-img js-drag-img">
+      <img class="js-jigsaw drag-img__jigsaw">
+      <div class="drag-img__mask js-drag-img-mask infinite-loading"></div>
+    </div>
+
+    <div class="drag-bar">
+      <span class="drag-bar__tip js-drag-bar-tip">拖动左边滑块完成上方拼图</span>
+      <div class="drag-bar__mask js-drag-bar-mask"></div>
+      <div id="drag-btn" class="drag-bar__btn"></div>
+    </div>
+  </div>
+</div>
+        </div>
+      
+      <div class="form-group cd-form-group">
+        <label class="control-label" for="sms_code">短信验证码</label>
+        <div class="controls cd-row">
+          <div class="col-xs-6">
+            <input type="text" maxlength="6" class="form-control input-lg" id="sms_code" name="sms_code" placeholder="填写短信验证码" data-url="/edu_cloud/sms_check/sms_bind">
+            <p class="help-block"> </p>
+          </div>
+          <div class="col-xs-6">
+            <button type="button" class="btn cd-btn cd-btn-ghost-primary btn-block js-sms-send sms-send-btn" disabled="" data-url="/edu_cloud/sms_send_check_captcha">
+              <span id="js-time-left"></span>
+              <span id="js-fetch-btn-text">获取验证码</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <input type="hidden" name="_csrf_token" value="5B_CdMMd0sYrZJJzNoCfQB0-g0u_6XofuSdTLL_KTJM">
+
+      <button id="submit-btn" type="submit" class="btn cd-btn cd-btn-lg mobile-bind-form__btn cd-btn-primary" data-toggle="form-submit" data-target="#mobile-bind-form" data-loading-text="正在保存...">
+        提交
+      </button>
+    </form>
+
+    <div class="mobile-bind-form__divider hidden-xs"></div>
+
+    <div class="mobile-bind-reasons">
+      <h4 class="mobile-bind-reasons__title"><i class="es-icon es-icon-attention cd-mr8"></i>绑定手机号的三大理由</h4>
+      <div class="mobile-bind-reasons__contents">
+        <p>1、网信办规定，互联网注册用户要提供基于移动电话号码等的真实身份才可以发表讨论、评价，所以建议您绑定手机号。</p>
+        <p class="cd-mv16">2、第三方登录（如微信、企业微信）暂且不能使用时，仍能用手机号顺利登录，老师教学和学生学习不受影响。</p>
+        <p>3、如果您忘记了登录密码，仍能使用绑定的手机号找回密码。</p>
+      </div>
+    </div>
+  </div>
+  </div>    </div>
+  
+
+</body></html>

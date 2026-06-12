@@ -1,0 +1,10 @@
+文件夹名称,项目用途
+_template,项目模板，包含通用的说明文档和依赖文件，供新项目参考和快速搭建。
+course_auto_entry,教学课程自动录入工具，支持解析、批量创建和管理课程相关数据，适用于教学内容自动化处理。
+course_docx_formatter,教学案自动排版工具，主要用于将教学 Word 文档进行格式化和美化，提升文档排版效率。
+course_task_docx_editor_v2,教学任务单编辑工具，支持对教学任务 Word 文档进行编辑和批量处理，便于教学任务管理。
+excel_to_word,Excel 转 Word 工具，将 Excel 表格内容批量导入到 Word 文档，适用于数据整理和文档生成。
+folder_creator_from_excel,批量文件夹创建工具，根据 Excel 表格内容自动生成对应的文件夹结构，适合资料归档和项目初始化。
+image_resize,图片批量缩放工具，支持图片尺寸调整，适用于教学资料图片处理和优化。
+picture_book_prompt,动态绘本提示词生成工具，自动生成绘本创作提示词，辅助绘本内容创作和灵感激发。
+word_quote_fixer,Word 文档引号修正工具，批量修正 Word 文档中的引号格式，提升文档规范性。
